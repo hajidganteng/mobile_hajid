@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="Zey"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Project_mobile">
+
+        <!-- 1. SplashActivity (Halaman Awal / Launcher App) -->
+        <activity
+            android:name=".SplashActivity"
+            android:exported="true"
+            android:label="Zey"
+            android:theme="@style/Theme.Project_mobile">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 2. LoginActivity (Halaman Autentikasi User) -->
+        <activity
+            android:name=".LoginActivity"
+            android:exported="false"
+            android:label="Login Zey"
+            android:theme="@style/Theme.Project_mobile"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 3. MainActivity (Halaman Utama / Beranda) -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="false"
+            android:label="Zey"
+            android:theme="@style/Theme.Project_mobile"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 4. ProfileActivity (Halaman Profil Developer) -->
+        <activity
+            android:name=".ProfileActivity"
+            android:exported="false"
+            android:label="Profil Developer"
+            android:theme="@style/Theme.Project_mobile"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 5. WebActivity (Halaman Web / Edukasi Web) -->
+        <activity
+            android:name=".WebActivity"
+            android:exported="false"
+            android:label="Edukasi Jelantah"
+            android:theme="@style/Theme.Project_mobile"
+            android:windowSoftInputMode="adjustResize" />
+
+    </application>
+
+</manifest>
