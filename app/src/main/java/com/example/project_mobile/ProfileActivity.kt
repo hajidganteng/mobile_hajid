@@ -173,7 +173,7 @@ fun ProfileScreen(
                         Spacer(modifier = Modifier.height(14.dp))
 
                         Text(
-                            text = "Budi Santoso",
+                            text = "Hajid",
                             style = MaterialTheme.typography.titleLarge.copy(
                                 fontWeight = FontWeight.ExtraBold,
                                 color = Color.White,
@@ -217,7 +217,7 @@ fun ProfileScreen(
                 iconBgColor = BlueContainer,
                 iconTint = BluePrimary
             ) {
-                ProfileInfoRow(label = "Nama Lengkap", value = "Budi Santoso")
+                ProfileInfoRow(label = "Nama Lengkap", value = "Hajid")
                 ProfileInfoRow(label = "Peran Proyek", value = "Android App Creator & UI/UX Specialist")
                 ProfileInfoRow(label = "Lokasi", value = "Jakarta, Indonesia")
             }
@@ -232,7 +232,7 @@ fun ProfileScreen(
                 iconTint = BluePrimaryDark
             ) {
                 ProfileInfoRow(label = "GitHub", value = "@zey-developer-official")
-                ProfileInfoRow(label = "LinkedIn", value = "linkedin.com/in/budisantoso-zey")
+                ProfileInfoRow(label = "LinkedIn", value = "linkedin.com/in/hajid-zey")
                 ProfileInfoRow(label = "Instagram", value = "@zey_app.official")
             }
 

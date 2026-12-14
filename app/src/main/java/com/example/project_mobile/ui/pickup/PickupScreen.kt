@@ -8,10 +8,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.LocationOn
@@ -21,6 +24,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -44,11 +48,14 @@ import com.example.project_mobile.ui.theme.TextSecondary
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PickupScreen() {
+fun PickupScreen(
+    onPickupSubmitted: (nama: String, alamat: String, volume: String, tanggal: String) -> Unit = { _, _, _, _ -> },
+    onNavigateToList: () -> Unit = {}
+) {
     val context = LocalContext.current
     val userPreferences = remember { UserPreferences(context) }
 
-    var nama by remember { mutableStateOf(userPreferences.fullName.ifEmpty { "Budi Santoso" }) }
+    var nama by remember { mutableStateOf(userPreferences.fullName.ifEmpty { "Hajid" }) }
     var alamat by remember { mutableStateOf("Jl. Merdeka No. 45, Jakarta") }
     var volume by remember { mutableStateOf("10") }
     var tanggal by remember { mutableStateOf("15 Oktober 2026") }
@@ -129,11 +136,17 @@ fun PickupScreen() {
                 modifier = Modifier.fillMaxWidth()
             )
 
-            Spacer(modifier = Modifier.height(28.dp))
+            Spacer(modifier = Modifier.height(24.dp))
 
             Button(
                 onClick = {
-                    Toast.makeText(context, "Pengajuan penjemputan $volume Liter berhasil dikirim!", Toast.LENGTH_LONG).show()
+                    userPreferences.updateJadwalPenjemputan(
+                        kode = "#JIBON-20261015-09",
+                        tanggal = tanggal,
+                        waktu = "14:30"
+                    )
+                    Toast.makeText(context, "Pengajuan penjemputan $volume Liter berhasil dikirim!", Toast.LENGTH_SHORT).show()
+                    onPickupSubmitted(nama, alamat, volume, tanggal)
                 },
                 colors = ButtonDefaults.buttonColors(
                     containerColor = BluePrimary,
@@ -148,6 +161,30 @@ fun PickupScreen() {
                     text = "KIRIM PENJEMPUTAN",
                     fontWeight = FontWeight.Bold,
                     fontSize = 15.sp
+                )
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            OutlinedButton(
+                onClick = onNavigateToList,
+                shape = RoundedCornerShape(12.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(48.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.List,
+                    contentDescription = null,
+                    tint = BluePrimaryDark,
+                    modifier = Modifier.size(18.dp)
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = "Lihat Daftar Penjemputan (ListView)",
+                    color = BluePrimaryDark,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 13.sp
                 )
             }
         }

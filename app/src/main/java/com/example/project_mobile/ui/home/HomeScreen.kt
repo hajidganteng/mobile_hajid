@@ -20,13 +20,19 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.automirrored.filled.Article
 import androidx.compose.material.icons.filled.AddCircle
-import androidx.compose.material.icons.filled.ArrowForward
-import androidx.compose.material.icons.filled.Article
+import androidx.compose.material.icons.filled.Calculate
+import androidx.compose.material.icons.filled.CameraAlt
+import androidx.compose.material.icons.filled.CardGiftcard
+import androidx.compose.material.icons.filled.Eco
+import androidx.compose.material.icons.filled.Help
 import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.LocalShipping
-import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.LocationOn
+import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.QrCode
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -58,20 +64,29 @@ import com.example.project_mobile.ui.theme.BlueContainer
 import com.example.project_mobile.ui.theme.BluePrimary
 import com.example.project_mobile.ui.theme.BluePrimaryDark
 import com.example.project_mobile.ui.theme.BlueSecondary
+import com.example.project_mobile.ui.theme.StatusSuccess
 import com.example.project_mobile.ui.theme.TextPrimary
 import com.example.project_mobile.ui.theme.TextSecondary
 import com.example.project_mobile.ui.theme.YellowAccent
+import com.example.project_mobile.ui.theme.YellowLight
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
     onNavigateToPickup: () -> Unit = {},
     onNavigateToStatus: () -> Unit = {},
-    onNavigateToHistory: () -> Unit = {}
+    onNavigateToHistory: () -> Unit = {},
+    onNavigateToReminder: () -> Unit = {},
+    onNavigateToCameraQr: () -> Unit = {},
+    onNavigateToBenefits: () -> Unit = {},
+    onNavigateToRewards: () -> Unit = {},
+    onNavigateToDropPoint: () -> Unit = {},
+    onNavigateToCalculator: () -> Unit = {},
+    onNavigateToFaq: () -> Unit = {}
 ) {
     val context = LocalContext.current
     val userPreferences = remember { UserPreferences(context) }
-    val displayName = userPreferences.fullName.ifEmpty { "Budi Santoso" }
+    val displayName = userPreferences.fullName.ifEmpty { "Hajid" }
 
     Scaffold(
         topBar = {
@@ -107,13 +122,18 @@ fun HomeScreen(
                     }
                 },
                 actions = {
-                    IconButton(onClick = {
-                        Toast.makeText(context, "Tidak ada notifikasi baru", Toast.LENGTH_SHORT).show()
-                    }) {
+                    IconButton(onClick = onNavigateToCameraQr) {
                         Icon(
-                            imageVector = Icons.Default.Notifications,
-                            contentDescription = "Notifikasi",
+                            imageVector = Icons.Default.CameraAlt,
+                            contentDescription = "Kamera & QR Code",
                             tint = Color.White
+                        )
+                    }
+                    IconButton(onClick = onNavigateToReminder) {
+                        Icon(
+                            imageVector = Icons.Default.NotificationsActive,
+                            contentDescription = "Pengingat Penjemputan",
+                            tint = YellowAccent
                         )
                     }
                 },
@@ -175,6 +195,116 @@ fun HomeScreen(
                             )
                         )
                     }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // Camera & QR Code Banner Card (Pertemuan 14)
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { onNavigateToCameraQr() },
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(containerColor = BlueContainer),
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(42.dp)
+                            .clip(CircleShape)
+                            .background(BluePrimary),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.QrCode,
+                            contentDescription = null,
+                            tint = Color.White,
+                            modifier = Modifier.size(24.dp)
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "Kamera & QR Code",
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 14.sp,
+                            color = BluePrimaryDark
+                        )
+                        Text(
+                            text = "Ambil foto bukti jerigen, buat & pindai QR Code",
+                            fontSize = 12.sp,
+                            color = TextSecondary
+                        )
+                    }
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                        contentDescription = null,
+                        tint = BluePrimaryDark,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // Reminder Banner Card (Pertemuan 9)
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { onNavigateToReminder() },
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(containerColor = YellowLight),
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(42.dp)
+                            .clip(CircleShape)
+                            .background(YellowAccent),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.NotificationsActive,
+                            contentDescription = null,
+                            tint = BluePrimaryDark,
+                            modifier = Modifier.size(24.dp)
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "Pengingat Penjemputan JIBON",
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 14.sp,
+                            color = BluePrimaryDark
+                        )
+                        Text(
+                            text = if (userPreferences.isReminderEnabled)
+                                "Aktif: ${userPreferences.reminderTanggal} (${userPreferences.reminderWaktu} WIB)"
+                            else "Pengingat dinonaktifkan",
+                            fontSize = 12.sp,
+                            color = if (userPreferences.isReminderEnabled) StatusSuccess else TextSecondary
+                        )
+                    }
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                        contentDescription = null,
+                        tint = BluePrimaryDark,
+                        modifier = Modifier.size(20.dp)
+                    )
                 }
             }
 
@@ -311,7 +441,6 @@ fun HomeScreen(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                // 1. Ajukan Penjemputan
                 HomeQuickCard(
                     modifier = Modifier.weight(1f),
                     title = "Ajukan\nPickup",
@@ -323,7 +452,6 @@ fun HomeScreen(
 
                 Spacer(modifier = Modifier.width(10.dp))
 
-                // 2. Cek Status
                 HomeQuickCard(
                     modifier = Modifier.weight(1f),
                     title = "Cek\nStatus",
@@ -335,7 +463,6 @@ fun HomeScreen(
 
                 Spacer(modifier = Modifier.width(10.dp))
 
-                // 3. Riwayat
                 HomeQuickCard(
                     modifier = Modifier.weight(1f),
                     title = "Riwayat\nTransaksi",
@@ -346,9 +473,59 @@ fun HomeScreen(
                 )
             }
 
+            Spacer(modifier = Modifier.height(10.dp))
+
+            // Row 2 Quick Actions Menu
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                HomeQuickCard(
+                    modifier = Modifier.weight(1f),
+                    title = "Tukar\nRewards",
+                    icon = Icons.Default.CardGiftcard,
+                    iconBgColor = YellowLight,
+                    iconTint = BluePrimaryDark,
+                    onClick = onNavigateToRewards
+                )
+
+                Spacer(modifier = Modifier.width(10.dp))
+
+                HomeQuickCard(
+                    modifier = Modifier.weight(1f),
+                    title = "Drop Point\nTerdekat",
+                    icon = Icons.Default.LocationOn,
+                    iconBgColor = BlueContainer,
+                    iconTint = BluePrimary,
+                    onClick = onNavigateToDropPoint
+                )
+
+                Spacer(modifier = Modifier.width(10.dp))
+
+                HomeQuickCard(
+                    modifier = Modifier.weight(1f),
+                    title = "Kalkulator\nJelantah",
+                    icon = Icons.Default.Calculate,
+                    iconBgColor = YellowAccent,
+                    iconTint = BluePrimaryDark,
+                    onClick = onNavigateToCalculator
+                )
+
+                Spacer(modifier = Modifier.width(10.dp))
+
+                HomeQuickCard(
+                    modifier = Modifier.weight(1f),
+                    title = "Bantuan\n& FAQ",
+                    icon = Icons.Default.Help,
+                    iconBgColor = BlueSecondary,
+                    iconTint = Color.White,
+                    onClick = onNavigateToFaq
+                )
+            }
+
             Spacer(modifier = Modifier.height(24.dp))
 
-            // Edukasi Web Card
+            // Edukasi Web Card & Manfaat Jelantah Card
             Text(
                 text = "Edukasi & Informasi",
                 style = MaterialTheme.typography.titleMedium.copy(
@@ -356,6 +533,60 @@ fun HomeScreen(
                     color = TextPrimary
                 )
             )
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            // Card Manfaat Minyak Jelantah
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { onNavigateToBenefits() },
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(containerColor = YellowLight),
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(42.dp)
+                            .clip(CircleShape)
+                            .background(YellowAccent),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Eco,
+                            contentDescription = null,
+                            tint = BluePrimaryDark,
+                            modifier = Modifier.size(24.dp)
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "Manfaat Minyak Jelantah 🌿",
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 15.sp,
+                            color = BluePrimaryDark
+                        )
+                        Text(
+                            text = "Biodiesel, sabun, lilin & pelestarian lingkungan",
+                            fontSize = 12.sp,
+                            color = TextSecondary
+                        )
+                    }
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                        contentDescription = null,
+                        tint = BluePrimaryDark,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+            }
 
             Spacer(modifier = Modifier.height(12.dp))
 
@@ -386,7 +617,7 @@ fun HomeScreen(
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Article,
+                                imageVector = Icons.AutoMirrored.Filled.Article,
                                 contentDescription = null,
                                 tint = BluePrimary,
                                 modifier = Modifier.size(24.dp)
@@ -433,7 +664,7 @@ fun HomeScreen(
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Icon(
-                            imageVector = Icons.Default.ArrowForward,
+                            imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                             contentDescription = null,
                             modifier = Modifier.size(16.dp)
                         )

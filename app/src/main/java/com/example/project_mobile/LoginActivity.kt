@@ -84,7 +84,7 @@ class LoginActivity : ComponentActivity() {
                 LoginScreen(
                     onLoginSuccess = { username ->
                         // Simpan Session ke SharedPreferences
-                        userPreferences.saveSession(username = username, fullName = if (username == "admin") "Administrator Zey" else "Budi Santoso")
+                        userPreferences.saveSession(username = username, fullName = if (username == "admin") "Administrator Zey" else "Hajid")
                         Toast.makeText(this, "Login Berhasil! Selamat datang, $username", Toast.LENGTH_SHORT).show()
                         
                         // Navigasi ke MainActivity
@@ -112,6 +112,7 @@ fun LoginScreen(
     // Kredensial Dummy
     val validCredentials = mapOf(
         "admin" to "123456",
+        "hajid" to "password123",
         "budi" to "password123",
         "zey" to "jelantah2026"
     )
@@ -213,7 +214,7 @@ fun LoginScreen(
                     errorMessage = null
                 },
                 label = { Text("Username") },
-                placeholder = { Text("Masukkan username (misal: budi / admin)") },
+                placeholder = { Text("Masukkan username (misal: hajid / admin)") },
                 leadingIcon = {
                     Icon(
                         imageVector = Icons.Default.Person,
@@ -292,7 +293,7 @@ fun LoginScreen(
             // Option Quick Fill for Testing
             OutlinedButton(
                 onClick = {
-                    usernameInput = "budi"
+                    usernameInput = "hajid"
                     passwordInput = "password123"
                     handleLogin()
                 },
@@ -302,7 +303,7 @@ fun LoginScreen(
                     .height(48.dp)
             ) {
                 Text(
-                    text = "Demo Auto Login (Pengguna: Budi)",
+                    text = "Demo Auto Login (Pengguna: Hajid)",
                     color = BluePrimaryDark,
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 13.sp
@@ -338,7 +339,7 @@ fun LoginScreen(
                             color = BluePrimaryDark
                         )
                         Text(
-                            text = "1. User: budi | Pass: password123\n2. User: admin | Pass: 123456",
+                            text = "1. User: hajid | Pass: password123\n2. User: admin | Pass: 123456",
                             fontSize = 12.sp,
                             color = TextPrimary
                         )

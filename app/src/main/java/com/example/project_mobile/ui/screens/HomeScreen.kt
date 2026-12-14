@@ -86,7 +86,7 @@ import com.example.project_mobile.ui.theme.YellowLight
 fun HomeScreen() {
     val context = LocalContext.current
     val userPreferences = remember { UserPreferences(context) }
-    val displayName = userPreferences.fullName.ifEmpty { userPreferences.username.ifEmpty { "Budi Santoso" } }
+    val displayName = userPreferences.fullName.ifEmpty { userPreferences.username.ifEmpty { "Hajid" } }
 
     var selectedNavTab by remember { mutableIntStateOf(0) }
     var showFormSheet by remember { mutableStateOf(false) }
@@ -646,7 +646,7 @@ fun FormPenjemputanContent(
     val context = LocalContext.current
     val userPreferences = remember { UserPreferences(context) }
 
-    var nama by remember { mutableStateOf(userPreferences.fullName.ifEmpty { "Budi Santoso" }) }
+    var nama by remember { mutableStateOf(userPreferences.fullName.ifEmpty { "Hajid" }) }
     var alamat by remember { mutableStateOf("Jl. Merdeka No. 45, Jakarta") }
     var volume by remember { mutableStateOf("10") }
     var tanggal by remember { mutableStateOf("15 Oktober 2026") }

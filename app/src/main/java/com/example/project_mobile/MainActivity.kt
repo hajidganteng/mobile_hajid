@@ -8,12 +8,17 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.compose.rememberNavController
 import com.example.project_mobile.data.UserPreferences
 import com.example.project_mobile.navigation.JibonBottomBar
 import com.example.project_mobile.navigation.JibonNavGraph
+import com.example.project_mobile.ui.screens.SplashScreen
 import com.example.project_mobile.ui.theme.ZeyTheme
 
 class MainActivity : ComponentActivity() {
@@ -35,9 +40,24 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             ZeyTheme {
-                MainContainerScreen()
+                MainAppFlow()
             }
         }
+    }
+}
+
+@Composable
+fun MainAppFlow() {
+    var showSplash by remember { mutableStateOf(true) }
+
+    if (showSplash) {
+        SplashScreen(
+            onNavigateToHome = {
+                showSplash = false
+            }
+        )
+    } else {
+        MainContainerScreen()
     }
 }
 

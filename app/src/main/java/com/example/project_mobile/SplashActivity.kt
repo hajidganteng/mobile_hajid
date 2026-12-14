@@ -90,7 +90,7 @@ fun SplashScreenContent(
 
     LaunchedEffect(Unit) {
         isVisible = true
-        delay(2000) // Tampilan Splash selama 2 detik
+        delay(3000) // Tampilan Splash selama 3 detik
         onSplashFinished()
     }
 
